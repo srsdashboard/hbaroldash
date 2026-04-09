@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Be a Rich Old Lady — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red:      #D4163C;   /* fondo rojo libro */
+    --magenta:  #F0107A;   /* fucsia RICH OLD LADY */
+    --pink:     #FF4FA0;   /* rosa chicle acento */
+    --light-pink: #FFB3D1;
+    --white:    #FFFFFF;
+    --cream:    #FFF5F8;
+    --dark:     #1A0510;
+    --mid:      #7A0A30;
+    --border:   rgba(212,22,60,0.15);
+    --green:    #1D9E75;
+    --green-light: #E5F5EE;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--red);
+    padding: 2.5rem 2rem 2.2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -70px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(240,16,122,0.30);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; left: 35%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,79,160,0.18);
+  }
+  .header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -1px;
+  }
+  .header h1 .accent { color: #FFB3D1; }
+  .header-meta { text-align: right; }
+  .header-meta .date {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+  .header-meta .tagline {
+    margin-top: 7px;
+    background: var(--magenta);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 16px;
+    border-radius: 30px;
+    display: inline-block;
+    letter-spacing: 0.3px;
+  }
+
+  /* LAYOUT */
+  .main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 4rem;
+  }
+
+  /* METRIC CARDS */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  .metric-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.1rem 1.2rem;
+    transition: transform 0.2s;
+  }
+  .metric-card:hover { transform: translateY(-2px); }
+  .metric-card.accent {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .metric-card.accent .metric-label { color: rgba(255,255,255,0.65); }
+  .metric-card.accent .metric-value { color: var(--white); }
+  .metric-card.accent .metric-sub { color: rgba(255,255,255,0.5); }
+  .metric-card.accent2 {
+    background: var(--magenta);
+    border-color: var(--magenta);
+  }
+  .metric-card.accent2 .metric-label { color: rgba(255,255,255,0.65); }
+  .metric-card.accent2 .metric-value { color: var(--white); }
+  .metric-card.accent2 .metric-sub { color: rgba(255,255,255,0.5); }
+  .metric-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--mid);
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+  .metric-value {
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--dark);
+    line-height: 1;
+  }
+  .metric-value.magenta { color: var(--magenta); }
+  .metric-value.red { color: var(--red); }
+  .metric-value.green { color: var(--green); }
+  .metric-sub { font-size: 11px; color: #aaa; margin-top: 3px; }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .nav-tab {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 7px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--mid);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-tab:hover { border-color: var(--magenta); color: var(--magenta); }
+  .nav-tab.active { background: var(--red); color: var(--white); border-color: var(--red); }
+
+  /* PANELS */
+  .panel { display: none; animation: fadeIn 0.3s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 1.5rem 0 0.75rem;
+    padding-left: 12px;
+    border-left: 3px solid var(--magenta);
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-bottom: 10px;
+  }
+  .card-rose {
+    background: #FFF0F5;
+    border-color: #F9B3CE;
+  }
+  .card-magenta {
+    background: #FDE8F3;
+    border-color: #F472B6;
+  }
+  .card-green {
+    background: var(--green-light);
+    border-color: #A7DFC7;
+  }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left; font-size: 11px; font-weight: 500;
+    color: #aaa; text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 8px 10px; border-bottom: 1px solid var(--border);
+  }
+  td { padding: 9px 10px; font-size: 13px; border-bottom: 1px solid rgba(212,22,60,0.07); color: var(--dark); }
+  tr:last-child td { border-bottom: none; }
+  .td-right { text-align: right; }
+  .td-bold { font-weight: 500; }
+  .td-red { color: var(--red); font-weight: 500; }
+  .td-magenta { color: var(--magenta); font-weight: 500; }
+  .td-green { color: var(--green); font-weight: 500; }
+  .td-pink { color: var(--pink); font-weight: 500; }
+
+  /* PILLS */
+  .pill { display: inline-block; font-size: 10px; font-weight: 500; padding: 3px 9px; border-radius: 20px; }
+  .pill-target { background: #FDEEF5; color: #B5006B; }
+  .pill-ok { background: var(--green-light); color: #0F6E56; }
+  .pill-crush {
+    background: var(--magenta);
+    color: white;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  /* PROGRESS BARS */
+  .prog-wrap { margin-bottom: 13px; }
+  .prog-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+  .prog-label { color: var(--dark); }
+  .prog-amount { color: var(--mid); font-weight: 500; }
+  .prog-track { height: 9px; background: #FAE0EA; border-radius: 20px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 20px; transition: width 0.8s ease; }
+
+  /* TIMELINE */
+  .timeline { padding-left: 0; }
+  .tl-item { display: flex; gap: 14px; padding-bottom: 16px; }
+  .tl-left { display: flex; flex-direction: column; align-items: center; width: 32px; flex-shrink: 0; }
+  .tl-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--light-pink);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--light-pink);
+    flex-shrink: 0; margin-top: 3px;
+  }
+  .tl-dot.milestone {
+    background: var(--red);
+    box-shadow: 0 0 0 2px var(--red);
+    width: 14px; height: 14px;
+  }
+  .tl-line { flex: 1; width: 1.5px; background: var(--border); margin-top: 4px; }
+  .tl-item:last-child .tl-line { background: transparent; }
+  .tl-content { flex: 1; }
+  .tl-month { font-size: 13px; font-weight: 500; color: var(--dark); }
+  .tl-detail { font-size: 12px; color: #aaa; margin-top: 2px; }
+  .tl-milestone { font-size: 12px; color: var(--red); font-weight: 500; margin-top: 2px; }
+  .tl-balance { font-size: 14px; font-weight: 500; color: var(--magenta); margin-top: 2px; }
+  .tl-freed { font-size: 11px; color: var(--green); margin-top: 1px; }
+
+  /* EMERGENCY BAR */
+  .emerg-prog-track { height: 22px; background: #FAE0EA; border-radius: 20px; overflow: hidden; margin: 10px 0 6px; }
+  .emerg-prog-fill {
+    height: 100%; border-radius: 20px;
+    background: linear-gradient(90deg, var(--magenta), var(--red));
+    display: flex; align-items: center; justify-content: flex-end;
+    padding-right: 10px; font-size: 10px; color: white; font-weight: 500;
+    min-width: 40px; transition: width 1s ease;
+  }
+
+  /* STRATEGY BOX */
+  .strategy-box {
+    background: #FFF0F5;
+    border: 1px solid #F9B3CE;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .strategy-box h4 { font-size: 13px; font-weight: 500; color: var(--red); margin-bottom: 5px; }
+  .strategy-box p { font-size: 12px; color: #7A1040; line-height: 1.65; }
+  .strategy-box strong { color: var(--red); }
+
+  /* CHART WRAPPER */
+  .chart-wrap { position: relative; width: 100%; }
+  .chart-wrap canvas { width: 100% !important; }
+
+  /* FOOTER */
+  .footer-note {
+    font-size: 11px; color: #ccc; text-align: center;
+    margin-top: 3rem; padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 640px) {
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+    .grid3 { grid-template-columns: 1fr; }
+    .header { padding: 1.5rem 1rem 1rem; }
+    .main { padding: 1rem 1rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <h1>How to Be a<br><span class="accent">Rich Old Lady</span></h1>
+    </div>
+    <div class="header-meta">
+      <div class="date">Abril 2026</div>
+      <div class="tagline">Dashboard financiero personal</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="metrics" style="margin-top:1.5rem;">
+    <div class="metric-card accent">
+      <div class="metric-label">Ingreso mensual</div>
+      <div class="metric-value">$2,388</div>
+      <div class="metric-sub">neto</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Pagos de deudas</div>
+      <div class="metric-value red">$705</div>
+      <div class="metric-sub">mínimos</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Gastos fijos</div>
+      <div class="metric-value red">$625</div>
+      <div class="metric-sub">servicios</div>
+    </div>
+    <div class="metric-card accent2">
+      <div class="metric-label">Libre por mes</div>
+      <div class="metric-value">$258</div>
+      <div class="metric-sub">+ $800 fondos</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPanel('resumen', this)">Resumen</button>
+    <button class="nav-tab" onclick="showPanel('deudas', this)">Deudas</button>
+    <button class="nav-tab" onclick="showPanel('roadmap', this)">Roadmap</button>
+    <button class="nav-tab" onclick="showPanel('estrategia', this)">Estrategia 1 año</button>
+    <button class="nav-tab" onclick="showPanel('fondos', this)">Fondos</button>
+  </div>
+
+  <!-- PANEL: RESUMEN -->
+  <div id="panel-resumen" class="panel active">
+    <div class="section-title">Distribución mensual de ingreso</div>
+    <div class="card">
+      <div id="dist-bars"></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="section-title">Servicios y vida</div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Servicio</th><th class="td-right">Monto</th></tr></thead>
+            <tbody>
+              <tr><td>Casa / renta</td><td class="td-right">$130</td></tr>
+              <tr><td>Carro</td><td class="td-right">$300</td></tr>
+              <tr><td>Internet</td><td class="td-right">$46</td></tr>
+              <tr><td>Pilates</td><td class="td-right">$50</td></tr>
+              <tr><td>Gym</td><td class="td-right">$30</td></tr>
+              <tr><td>Salon</td><td class="td-right">$50</td></tr>
+              <tr><td>PedidosYa</td><td class="td-right">$6</td></tr>
+              <tr><td>Spotify</td><td class="td-right">$8</td></tr>
+              <tr><td>Agua</td><td class="td-right">$5</td></tr>
+              <tr><td class="td-bold">Total</td><td class="td-right td-red">$625</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="section-title">Fondos de ahorro</div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Fondo</th><th class="td-right">Mensual</th></tr></thead>
+            <tbody>
+              <tr><td>Fondo emergencia</td><td class="td-right td-magenta">$300</td></tr>
+              <tr><td>Fondo retiro</td><td class="td-right td-green">$200</td></tr>
+              <tr><td>Fondo viaje</td><td class="td-right td-magenta">$300</td></tr>
+              <tr><td class="td-bold">Total</td><td class="td-right td-red">$800</td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+            <div style="font-size:11px;color:#aaa;margin-bottom:2px;">Dinero libre mensual</div>
+            <div style="font-size:30px;font-weight:500;color:var(--magenta);">$258</div>
+            <div style="font-size:11px;color:#bbb;">disponible para extras o deuda adicional</div>
+          </div>
+        </div>
+        <div class="card card-rose">
+          <div style="font-size:12px;color:#7A1040;line-height:1.7;">
+            <strong style="color:var(--red);">Deuda total activa: $12,210</strong><br>
+            Con los mínimos actuales más $258 libre, tienes herramientas para atacar las deudas pequeñas este año.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-title">Gráfica de distribución</div>
+    <div class="card">
+      <div class="chart-wrap" style="height:260px;">
+        <canvas id="donutChart" role="img" aria-label="Distribución del ingreso mensual entre deudas, servicios, fondos y dinero libre">Deudas 30%, Servicios 26%, Fondos 33%, Libre 11%.</canvas>
+      </div>
+      <div id="donut-legend" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px;font-size:12px;"></div>
+    </div>
+  </div>
+
+  <!-- PANEL: DEUDAS -->
+  <div id="panel-deudas" class="panel">
+    <div class="section-title">Estado de todas las deudas</div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Deuda</th><th class="td-right">Saldo</th><th class="td-right">Mínimo</th><th class="td-right">Meses est.</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="td-bold">Multi</td><td class="td-right">$5,000</td><td class="td-right">$245</td><td class="td-right">20+</td><td><span class="pill pill-ok">mantener</span></td></tr>
+          <tr><td class="td-bold">BAC 1</td><td class="td-right">$3,700</td><td class="td-right">$185</td><td class="td-right">20+</td><td><span class="pill pill-ok">mantener</span></td></tr>
+          <tr style="background:#FFF0F5;"><td class="td-bold">Cusca</td><td class="td-right">$2,100</td><td class="td-right">$130</td><td class="td-right td-red">~5 meses</td><td><span class="pill pill-target">atacar</span></td></tr>
+          <tr><td class="td-bold">BAC 2</td><td class="td-right">$510</td><td class="td-right">$40</td><td class="td-right">13</td><td><span class="pill pill-ok">mantener</span></td></tr>
+          <tr style="background:#FFF0F5;"><td class="td-bold">Siman</td><td class="td-right">$500</td><td class="td-right">$65</td><td class="td-right td-red">~2 meses</td><td><span class="pill pill-target">atacar</span></td></tr>
+          <tr style="background:#FFF0F5;"><td class="td-bold">Lavadora</td><td class="td-right">$400</td><td class="td-right">$40</td><td class="td-right td-red">~1 mes</td><td><span class="pill pill-target">atacar</span></td></tr>
+          <tr style="border-top:2px solid var(--border);"><td class="td-bold">TOTAL</td><td class="td-right td-red">$12,210</td><td class="td-right td-red">$705</td><td class="td-right"></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section-title">Proporción por deuda</div>
+    <div class="card">
+      <div class="chart-wrap" style="height:280px;">
+        <canvas id="debtBarChart" role="img" aria-label="Saldo de cada deuda en gráfica de barras">Multi $5000, BAC1 $3700, Cusca $2100, BAC2 $510, Siman $500, Lavadora $400.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: ROADMAP -->
+  <div id="panel-roadmap" class="panel">
+    <div class="section-title">Deuda total mes a mes</div>
+    <div class="card">
+      <div class="chart-wrap" style="height:260px;">
+        <canvas id="roadmapChart" role="img" aria-label="Evolución de la deuda total durante 12 meses">La deuda baja progresivamente de $12,210.</canvas>
+      </div>
+    </div>
+    <div class="section-title">Hitos del año</div>
+    <div class="card">
+      <div class="timeline" id="timeline-content"></div>
+    </div>
+  </div>
+
+  <!-- PANEL: ESTRATEGIA -->
+  <div id="panel-estrategia" class="panel">
+    <div class="strategy-box">
+      <h4>Método bola de nieve (Snow Ball)</h4>
+      <p>Pagas los mínimos de todas las deudas y concentras todo el dinero extra en la deuda más pequeña. Al liquidarla, ese pago se suma a la siguiente. Da victorias rápidas y motivación.</p>
+    </div>
+    <div class="strategy-box">
+      <h4>Movimiento clave recomendado</h4>
+      <p><strong>Pausar fondo de viaje ($300) por 5 meses</strong> y redirigirlo a deudas. Eso suma $558/mes de poder de ataque ($258 libre + $300 viaje). Retiro y emergencia no se tocan. En el mes 6, reactivas el viaje con las 3 deudas ya saldadas.</p>
+    </div>
+    <div class="section-title">Plan de ataque — 12 meses</div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Orden</th><th>Deuda</th><th class="td-right">Saldo</th><th class="td-right">Pago/mes</th><th class="td-right">Liquidación</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill-crush">1ro</span></td><td class="td-bold">Lavadora</td><td class="td-right">$400</td><td class="td-right">$558</td><td class="td-right td-green">Mes 1</td></tr>
+          <tr><td><span class="pill-crush">2do</span></td><td class="td-bold">Siman</td><td class="td-right">$500</td><td class="td-right">$598</td><td class="td-right td-green">Mes 2</td></tr>
+          <tr><td><span class="pill-crush">3ro</span></td><td class="td-bold">Cusca</td><td class="td-right">$2,100</td><td class="td-right">$663</td><td class="td-right td-red">Mes 5</td></tr>
+          <tr style="border-top:2px solid var(--border);"><td colspan="4" style="font-size:12px;color:#aaa;">Liberado al completar el plan</td><td class="td-right td-green">$235/mes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card card-green">
+      <div style="font-size:13px;color:#0F6E56;line-height:1.7;">
+        <strong>A partir del mes 6</strong> tienes $235 adicionales liberados. Puedes reactivar el fondo de viaje y/o atacar BAC 2 ($510) que también puede quedar saldado ese mismo año.
+      </div>
+    </div>
+    <div class="section-title">Proyección visual — Cusca, Siman y Lavadora</div>
+    <div class="card">
+      <div class="chart-wrap" style="height:280px;">
+        <canvas id="estrategiaChart" role="img" aria-label="Las 3 deudas objetivo bajan hasta cero mes a mes">Proyección de las 3 deudas objetivo durante el plan de ataque.</canvas>
+      </div>
+      <div id="estrategia-legend" style="display:flex;gap:16px;margin-top:12px;font-size:12px;"></div>
+    </div>
+  </div>
+
+  <!-- PANEL: FONDOS -->
+  <div id="panel-fondos" class="panel">
+    <div class="section-title">Fondo de emergencia</div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div style="font-size:12px;color:#aaa;margin-bottom:2px;">Acumulado actual</div>
+          <div style="font-size:34px;font-weight:500;color:var(--magenta);">$200</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:12px;color:#aaa;margin-bottom:2px;">Meta</div>
+          <div style="font-size:34px;font-weight:500;color:var(--dark);">$3,000</div>
+        </div>
+      </div>
+      <div class="emerg-prog-track">
+        <div class="emerg-prog-fill" style="width:6.67%;">6.7%</div>
+      </div>
+      <div style="font-size:12px;color:#aaa;">Aportando $300/mes llegas a la meta en <strong style="color:var(--red);">9.3 meses</strong> — enero 2027</div>
+    </div>
+    <div class="grid3">
+      <div class="card" style="text-align:center;">
+        <div class="metric-label" style="text-align:center;">Fondo emergencia</div>
+        <div style="font-size:22px;font-weight:500;color:var(--magenta);">$300<span style="font-size:13px;color:#aaa;">/mes</span></div>
+        <div style="font-size:11px;color:#aaa;margin-top:2px;">meta $3,000</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="metric-label" style="text-align:center;">Fondo retiro</div>
+        <div style="font-size:22px;font-weight:500;color:var(--green);">$200<span style="font-size:13px;color:#aaa;">/mes</span></div>
+        <div style="font-size:11px;color:#aaa;margin-top:2px;">largo plazo</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="metric-label" style="text-align:center;">Fondo viaje</div>
+        <div style="font-size:22px;font-weight:500;color:var(--pink);">$300<span style="font-size:13px;color:#aaa;">/mes</span></div>
+        <div style="font-size:11px;color:#aaa;margin-top:2px;">pausar 5 meses*</div>
+      </div>
+    </div>
+    <div class="section-title">Proyección fondo de emergencia — 12 meses</div>
+    <div class="card">
+      <div class="chart-wrap" style="height:250px;">
+        <canvas id="emergChart" role="img" aria-label="Fondo de emergencia creciendo $300 por mes hasta $3000">El fondo crece de $200 hasta $3,000 en aproximadamente 9 meses.</canvas>
+      </div>
+    </div>
+    <div class="card card-rose">
+      <div style="font-size:12px;color:#7A1040;line-height:1.7;">
+        <strong style="color:var(--red);">*Sobre pausar el fondo de viaje:</strong> Si sigues el plan de ataque, se recomienda pausar el fondo de viaje solo 5 meses. En el mes 6, con Lavadora + Siman + Cusca saldadas, lo retomas y además tienes $235 extra libres cada mes.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-note" style="max-width:1000px;margin:0 auto;padding:0 1.5rem 2rem;">
+  How to Be a Rich Old Lady — Dashboard personal · Actualizado Abril 2026
+</div>
+
+<script>
+const INCOME = 2388, SERVICES = 625, DEBT_MIN = 705, FUNDS = 800, FREE = 258;
+const MONTHS = ['Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene','Feb','Mar'];
+const MONTHS_LONG = ['Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre','Enero','Febrero','Marzo'];
+
+// Colors matching the book
+const C_RED = '#D4163C';
+const C_MAG = '#F0107A';
+const C_PINK = '#FF4FA0';
+const C_LIGHT = '#FFB3D1';
+const C_GREEN = '#1D9E75';
+
+function showPanel(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'resumen') buildDonut();
+  if (name === 'deudas') buildDebtBar();
+  if (name === 'roadmap') { buildRoadmapChart(); buildTimeline(); }
+  if (name === 'estrategia') buildEstrategiaChart();
+  if (name === 'fondos') buildEmergChart();
+}
+
+// Progress bars
+const distData = [
+  { label: 'Servicios y vida', amount: SERVICES, pct: Math.round(SERVICES/INCOME*100), color: C_PINK },
+  { label: 'Pagos mínimos deudas', amount: DEBT_MIN, pct: Math.round(DEBT_MIN/INCOME*100), color: C_RED },
+  { label: 'Fondos (emergencia + retiro + viaje)', amount: FUNDS, pct: Math.round(FUNDS/INCOME*100), color: C_GREEN },
+  { label: 'Dinero libre', amount: FREE, pct: Math.round(FREE/INCOME*100), color: C_MAG },
+];
+const distContainer = document.getElementById('dist-bars');
+distData.forEach(d => {
+  distContainer.innerHTML += `
+    <div class="prog-wrap">
+      <div class="prog-row">
+        <span class="prog-label">${d.label}</span>
+        <span class="prog-amount">$${d.amount} (${d.pct}%)</span>
+      </div>
+      <div class="prog-track">
+        <div class="prog-fill" style="width:${d.pct}%;background:${d.color};"></div>
+      </div>
+    </div>`;
+});
+
+let charts = {};
+
+function buildDonut() {
+  if (charts.donut) return;
+  charts.donut = new Chart(document.getElementById('donutChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Servicios','Deudas (mín)','Fondos','Libre'],
+      datasets: [{
+        data: [SERVICES, DEBT_MIN, FUNDS, FREE],
+        backgroundColor: [C_PINK, C_RED, C_GREEN, C_MAG],
+        borderColor: '#FFF5F8',
+        borderWidth: 3,
+        hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '62%',
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ` $${ctx.parsed.toLocaleString()} (${Math.round(ctx.parsed/INCOME*100)}%)` } }
+      }
+    }
+  });
+  const leg = document.getElementById('donut-legend');
+  [[C_PINK,'Servicios $625'],[C_RED,'Deudas $705'],[C_GREEN,'Fondos $800'],[C_MAG,'Libre $258']].forEach(([c,l]) => {
+    leg.innerHTML += `<span style="display:flex;align-items:center;gap:5px;color:#888;"><span style="width:10px;height:10px;border-radius:2px;background:${c};display:inline-block;"></span>${l}</span>`;
+  });
+}
+
+function buildDebtBar() {
+  if (charts.debtBar) return;
+  charts.debtBar = new Chart(document.getElementById('debtBarChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Multi','BAC 1','Cusca','BAC 2','Siman','Lavadora'],
+      datasets: [{
+        data: [5000,3700,2100,510,500,400],
+        backgroundColor: [C_RED, C_RED, C_MAG, C_LIGHT, C_MAG, C_MAG],
+        borderRadius: 6, borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ' $' + ctx.parsed.y.toLocaleString() } }
+      },
+      scales: {
+        y: { ticks: { callback: v => '$' + v.toLocaleString() }, grid: { color: 'rgba(212,22,60,0.07)' } },
+        x: { ticks: { autoSkip: false } }
+      }
+    }
+  });
+}
+
+function simulateSnowball(months=12) {
+  const EXTRA = FREE + 300;
+  let lav=400, sim=500, cusca=2100, bac2=510, bac1=3700, multi=5000, freed=0;
+  let result=[], events=[];
+  for (let i=0; i<months; i++) {
+    let pool = EXTRA + freed, ev = [];
+    if (lav>0) { let p=Math.min(lav,pool); lav=Math.max(0,lav-p); if(lav===0){freed+=40;ev.push('Lavadora saldada');} }
+    else if (sim>0) { let p=Math.min(sim,pool); sim=Math.max(0,sim-p); if(sim===0){freed+=65;ev.push('Siman saldada');} }
+    else if (cusca>0) { let p=Math.min(cusca,pool); cusca=Math.max(0,cusca-p); if(cusca===0){freed+=130;ev.push('Cusca saldada');} }
+    else if (bac2>0) { let p=Math.min(bac2,pool); bac2=Math.max(0,bac2-p); if(bac2===0){freed+=40;ev.push('BAC 2 saldada');} }
+    result.push(Math.round(lav+sim+cusca+bac2+bac1+multi));
+    events.push({ total: Math.round(lav+sim+cusca+bac2+bac1+multi), ev, freed });
+  }
+  return { result, events };
+}
+
+function buildRoadmapChart() {
+  if (charts.roadmap) return;
+  const sim = simulateSnowball(12);
+  const totals = [12210, ...sim.result];
+  charts.roadmap = new Chart(document.getElementById('roadmapChart'), {
+    type: 'line',
+    data: {
+      labels: ['Inicio', ...MONTHS],
+      datasets: [{
+        label: 'Deuda total',
+        data: totals,
+        borderColor: C_RED,
+        backgroundColor: 'rgba(212,22,60,0.07)',
+        fill: true, tension: 0.35,
+        pointBackgroundColor: totals.map((v,i) => sim.events[i-1]?.ev?.length ? C_MAG : C_RED),
+        pointRadius: totals.map((v,i) => sim.events[i-1]?.ev?.length ? 8 : 4),
+        borderWidth: 2.5
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend:{display:false}, tooltip:{callbacks:{label:ctx=>' $'+ctx.parsed.y.toLocaleString()}} },
+      scales: {
+        y: { ticks:{callback:v=>'$'+v.toLocaleString()}, grid:{color:'rgba(212,22,60,0.07)'} },
+        x: { ticks:{autoSkip:false, maxRotation:45} }
+      }
+    }
+  });
+}
+
+function buildTimeline() {
+  const sim = simulateSnowball(12);
+  const tl = document.getElementById('timeline-content');
+  tl.innerHTML = '';
+  sim.events.forEach((e,i) => {
+    const isMilestone = e.ev.length > 0;
+    tl.innerHTML += `
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot ${isMilestone?'milestone':''}"></div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-month">${MONTHS_LONG[i]} ${i<9?'2026':'2027'}</div>
+          ${isMilestone?`<div class="tl-milestone">${e.ev.join(' / ')}</div>`:'<div class="tl-detail">Pagos en curso</div>'}
+          <div class="tl-balance">Deuda restante: $${e.total.toLocaleString()}</div>
+          ${e.freed>0?`<div class="tl-freed">+$${e.freed}/mes liberados</div>`:''}
+        </div>
+      </div>`;
+  });
+}
+
+function buildEstrategiaChart() {
+  if (charts.estrategia) return;
+  let lv=400,sm=500,cu=2100,freed=0;
+  const pool=FREE+300;
+  let lavArr=[400],simArr=[500],cuscaArr=[2100];
+  for(let i=0;i<6;i++){
+    let p=pool+freed;
+    if(lv>0){lv=Math.max(0,lv-p);if(lv===0)freed+=40;}
+    else if(sm>0){sm=Math.max(0,sm-p);if(sm===0)freed+=65;}
+    else{cu=Math.max(0,cu-p);}
+    lavArr.push(Math.round(lv));simArr.push(Math.round(sm));cuscaArr.push(Math.round(cu));
+  }
+  const lbls=['Inicio',...MONTHS.slice(0,6)];
+  charts.estrategia = new Chart(document.getElementById('estrategiaChart'), {
+    type: 'line',
+    data: {
+      labels: lbls,
+      datasets: [
+        { label:'Lavadora', data:lavArr, borderColor:C_RED, backgroundColor:'transparent', tension:0.3, pointBackgroundColor:C_RED, borderWidth:2, borderDash:[5,3] },
+        { label:'Siman', data:simArr, borderColor:C_MAG, backgroundColor:'transparent', tension:0.3, pointBackgroundColor:C_MAG, borderWidth:2 },
+        { label:'Cusca', data:cuscaArr, borderColor:C_PINK, backgroundColor:'rgba(255,79,160,0.07)', fill:true, tension:0.3, pointBackgroundColor:C_PINK, borderWidth:2.5 },
+      ]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': $'+ctx.parsed.y.toLocaleString()}}},
+      scales:{y:{beginAtZero:true,ticks:{callback:v=>'$'+v.toLocaleString()},grid:{color:'rgba(212,22,60,0.07)'}},x:{ticks:{autoSkip:false}}}
+    }
+  });
+  const leg=document.getElementById('estrategia-legend');
+  [[C_RED,'Lavadora'],[C_MAG,'Siman'],[C_PINK,'Cusca']].forEach(([c,l])=>{
+    leg.innerHTML+=`<span style="display:flex;align-items:center;gap:5px;color:#888;"><span style="width:10px;height:10px;border-radius:2px;background:${c};display:inline-block;"></span>${l}</span>`;
+  });
+}
+
+function buildEmergChart() {
+  if (charts.emerg) return;
+  const data=[200];
+  let acc=200;
+  for(let i=0;i<12;i++){acc=Math.min(3000,acc+300);data.push(Math.round(acc));}
+  charts.emerg = new Chart(document.getElementById('emergChart'), {
+    type:'bar',
+    data:{
+      labels:['Ahora',...MONTHS],
+      datasets:[{
+        label:'Fondo emergencia',
+        data,
+        backgroundColor:data.map(v=>v>=3000?C_GREEN:v>=2000?C_RED:C_MAG),
+        borderRadius:5,borderSkipped:false
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' $'+ctx.parsed.y.toLocaleString()}}},
+      scales:{
+        y:{max:3200,ticks:{callback:v=>'$'+v.toLocaleString()},grid:{color:'rgba(212,22,60,0.07)'}},
+        x:{ticks:{autoSkip:false,maxRotation:45}}
+      }
+    }
+  });
+}
+
+buildDonut();
+</script>
+</body>
+</html> 
